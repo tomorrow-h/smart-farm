@@ -1,0 +1,207 @@
+:root {
+	--header-bg-color-01: 42, 49, 64;
+	--header-bg-color: 31, 38, 54;
+	--header-bg-color-11: 22, 27, 38;
+	--header-color: 225, 232, 253;
+	--stop-bg-color: 158, 25, 34;
+	--stop-bg-color-11: 118, 0, 8;
+}
+
+.c-page-header {
+	display: grid;
+	min-width: 0;
+	padding: 0.75rem 1.25rem;
+	gap: clamp(0.5rem, 1vw, 1rem);
+	grid-template-columns: minmax(0, 1.1fr) 8.5rem minmax(10rem, 1fr);
+	color: rgb(var(--header-color));
+	font-size: 1rem;
+	background: linear-gradient(90deg, rgb(var(--header-bg-color)), rgb(var(--header-bg-color-11)));
+	border-bottom: 1px solid rgb(var(--header-bg-color-01));
+	align-items: center
+}
+
+.c-header-area {
+	width: 90%;
+	height: 100%;
+	background-color: rgb(var(--header-bg-color-01));
+	min-height: 3rem;
+	padding: 0.5rem 0.75rem;
+	border: 1px solid rgb(var(--header-bg-color-01));
+	border-radius: var(--ui-radius-sm);
+
+	display: flex;
+	flex-direction: row;
+	align-items: center;
+	gap: 1em;
+}
+
+.c-header-area__icon {
+	min-width: 1em;
+	min-height: 1em;
+	max-width: 1.8em;
+	max-height: 1.8em;
+	aspect-ratio: 1 / 1;
+}
+
+.c-header-area__name {
+	font-size: 0.9rem;
+	overflow-wrap: break-word;
+	min-width: 0;
+	flex: 1 1 auto;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.c-header-area__button {
+	margin-left: auto;
+	flex: 0 0 2rem;
+	font-size: 15px;
+	color: rgb(var(--header-color));
+	background-image: radial-gradient(circle, rgb(var(--header-bg-color)), rgb(var(--header-bg-color-01)));
+	border: 1px solid rgb(var(--header-bg-color-01));
+	border-radius: 0.375rem;
+}
+
+.c-user-card {
+	height: 100%;
+	background-color: rgb(var(--header-bg-color-01));
+	margin-left: auto;
+	padding: 0.375rem 0.625rem 0.375rem 0.875rem;
+	border: 1px solid rgb(var(--header-bg-color-01));
+	border-radius: var(--ui-radius-sm);
+	font-size: 0.8125rem;
+
+	position: relative;
+}
+
+.c-user-card__trigger {
+	display: flex;
+	align-items: center;
+	justify-content: flex-end;
+	gap: 1rem;
+	list-style: none;
+	cursor: pointer;
+}
+
+.c-user-card__trigger::marker {
+	content: "";
+}
+
+.c-user-card__trigger:focus-visible {
+	outline: 2px solid rgb(var(--header-color));
+	outline-offset: 4px;
+}
+
+.c-user-card__menu {
+	position: absolute;
+	top: calc(100% + 0.5rem);
+	right: 0;
+	min-width: 10rem;
+	padding: 0.25rem;
+	background-color: rgb(var(--header-bg-color-01));
+	border: 1px solid rgb(var(--header-bg-color-01));
+	border-radius: var(--ui-radius-sm);
+	z-index: 10;
+}
+
+.c-user-card__logout {
+	width: 100%;
+	padding: 0.625rem 0.75rem;
+	border: 1px solid #be123c;
+	border-radius: 0.25rem;
+	background-color: #be123c;
+	color: #fff;
+	font: inherit;
+	font-weight: 650;
+	text-align: left;
+	cursor: pointer;
+}
+
+.c-user-card__logout:hover,
+.c-user-card__logout:focus-visible {
+	background-color: #9f1239;
+	border-color: #9f1239;
+}
+
+.c-user-card__logout:disabled {
+	cursor: wait;
+	opacity: 0.65;
+}
+
+.c-user-card__icon {
+	width: 2.25rem;
+	min-width: 2.25rem;
+	max-width: 2.25rem;
+	aspect-ratio: 1 / 1;
+	height: 2.25rem;
+	border-radius: 50%;
+}
+
+.c-user-card__role {
+	color: var(--ui-muted);
+	font-size: 0.75rem;
+}
+
+.c-notify-icon {
+	min-width: 1em;
+	min-height: 1em;
+	max-width: 1.8em;
+	max-height: 1.8em;
+	aspect-ratio: 1 / 1;
+}
+
+.c-header-area--select {
+	position: relative;
+}
+
+.profile-icon {
+	width: 2.25rem;
+	min-width: 2.25rem;
+	max-width: 2.25rem;
+	height: 2.25rem;
+	border-radius: 50%;
+	aspect-ratio: 1 / 1;
+}
+
+@media (max-width: 1100px) {
+	.c-page-header {
+		grid-template-columns: minmax(0, 1fr) auto auto;
+		gap: 0.5rem;
+		padding-inline: 0.75rem;
+	}
+
+	.c-page-header .c-header-area:nth-child(2) {
+		display: none;
+	}
+}
+
+@media (max-width: 760px) {
+	.c-page-header {
+		grid-template-columns: minmax(0, 1fr) auto;
+		grid-auto-flow: column;
+		min-height: 5.25rem;
+	}
+
+	/* Keep the header on one row within the mobile shell. */
+	.c-page-header > .c-notify-icon {
+		display: none;
+	}
+
+	.c-user-card {
+		padding: 0.25rem;
+	}
+
+	.c-user-card__trigger .l-name-tag {
+		display: none;
+	}
+
+	.c-header-area {
+		max-width: none;
+	}
+}
+
+.c-header-area__dropdown .l-dropdown__item:hover,
+.c-header-area__dropdown .l-dropdown__item:focus-visible {
+	background: rgb(var(--header-bg-color-01));
+}

@@ -1,0 +1,45 @@
+:root {
+	--table-border: 1px solid #c3c7cb;
+	--table-max-height: none;
+}
+
+.l-table {
+	max-height: var(--table-max-height, inherit);
+	display: grid;
+	grid-auto-flow: dense;
+	position: relative;
+	overflow-y: auto;
+	scroll-behavior: smooth;
+	& :where(thead tr th) {
+		position: sticky;
+		top: 0;
+	}
+}
+
+.l-table :is(tbody, thead),
+.l-table :is(tbody, thead) tr {
+	display: contents;
+}
+
+.l-table__data {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+}
+
+.l-table thead th {
+	border: var(--table-border);
+}
+
+.l-table thead th + th {
+	border-left: none;
+}
+
+.l-table tbody :is(th, td) {
+	border: var(--table-border);
+	border-top: none;
+}
+
+.l-table tbody :is(th, td) + td {
+	border-left: none;
+}

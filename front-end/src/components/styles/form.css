@@ -1,0 +1,42 @@
+:root {
+	--form-accent: #19c995;
+	--form-border-color: #344157;
+	--form-text: #dae2fd;
+	--form-field-bg: #10192a;
+	--form-input-color: #c7d2e8;
+	--form-color-error: #ff8790;
+}
+
+.c-form {
+	display: flex;
+	flex-direction: column;
+	gap: 1rem;
+
+	& > :where(label) {
+		display: flex;
+		flex-direction: column;
+		gap: 0.45rem;
+		color: var(--form-color);
+		font-size: 0.85rem;
+	}
+	& :where(input, select) {
+		width: 100%;
+		min-height: 2.65rem;
+		max-width: 100%;
+		padding: 0.55rem 0.7rem;
+		border: 1px solid var(--form-input-border-color);
+		border-radius: 0.55rem;
+		outline: none;
+		color: var(--form-text);
+		background: var(--form-field-bg);
+	}
+	& :where(input:focus, select:focus) {
+		border-color: var(--form-accent);
+	}
+}
+
+.c-form__text--error {
+	margin-bottom: 0;
+	color: var(--form-color-error);
+	font-size: 0.84rem;
+}

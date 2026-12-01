@@ -1,0 +1,56 @@
+/* Scoped service-page state; used inside the current dashboard content pane. */
+.service-state {
+    width: 100%;
+    min-width: 0;
+    min-height: min(34rem, 80svh);
+    padding: clamp(1rem, 3vw, 2rem);
+    display: grid;
+    place-items: center;
+    color: var(--ui-text);
+}
+.service-state__panel {
+    width: min(100%, 38rem);
+    min-width: 0;
+    padding: clamp(1.5rem, 4vw, 3rem);
+    border: 1px solid var(--ui-panel-border);
+    border-radius: var(--ui-radius-lg);
+    background: var(--ui-panel-bg);
+    box-shadow: 0 1.5rem 4rem rgb(0 0 0 / 15%);
+}
+.service-state__symbol {
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    margin-bottom: 1rem;
+    border: 1px solid var(--ui-panel-border);
+    border-radius: 0.875rem;
+    background: var(--ui-panel-raised);
+    color: var(--ui-accent);
+    font-size: 1.6rem;
+    font-weight: 700;
+}
+.service-state__eyebrow { color: var(--ui-accent); letter-spacing: 0.09em; font-size: 0.7rem; font-weight: 700; }
+.service-state h1 { margin: 0.5rem 0 0.75rem; font-size: clamp(1.3rem, 3vw, 1.9rem); line-height: 1.25; overflow-wrap: anywhere; }
+.service-state__description { max-width: 54ch; margin: 0; line-height: 1.65; color: var(--ui-muted); }
+.service-state__details {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    min-width: 0;
+    margin-top: 1.5rem;
+    padding: 0.875rem 1rem;
+    border: 1px solid var(--ui-panel-border);
+    border-radius: var(--ui-radius-sm);
+    background: var(--ui-page-bg);
+    font-size: 0.8125rem;
+}
+.service-state__details code { color: var(--ui-muted); overflow-wrap: anywhere; white-space: pre-wrap; }
+.service-state__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; margin-top: 1.5rem; }
+.service-state__actions button, .service-state__actions a {
+    min-height: 2.65rem; padding: 0.625rem 1rem; border-radius: var(--ui-radius-sm);
+    font-weight: 650; font-size: 0.875rem; text-decoration: none;
+}
+.service-state__actions button { background: var(--ui-accent); color: #082b20; border: 1px solid var(--ui-accent); }
+.service-state__actions a { color: var(--ui-text); border: 1px solid var(--ui-panel-border); }
+.service-state__actions button:hover { filter: brightness(1.08); }

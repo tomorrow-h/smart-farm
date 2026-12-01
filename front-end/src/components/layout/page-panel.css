@@ -1,0 +1,69 @@
+:root {
+	--min-width-sidebar: 270px;
+	--min-height-page-header: 80px;
+	--width-sidebar: max(var(--min-width-sidebar), 5rem);
+	--height-page-header: max(var(--min-height-page-header), 5rem);
+	--main-bg-color-01: 31, 38, 54;
+	--main-bg-color: 6, 13, 30;
+}
+
+.c-panel {
+	display: grid;
+	width: 100%;
+	min-height: 100svh;
+	height: 100svh;
+	grid-template-columns: clamp(15rem, 18vw, 17rem) minmax(0, 1fr);
+	grid-template-rows: 5.25rem minmax(0, 1fr);
+	background: var(--ui-page-bg);
+}
+
+.c-panel__sidebar {
+	& > * {
+		width: 100%;
+		height: 100%;
+	}
+	position: sticky;
+	top: 0;
+	left: 0;
+	grid-row: 1 / 3;
+	grid-column: 1 / 2;
+}
+
+.c-panel__header {
+	& > * {
+		width: 100%;
+		height: 100%;
+	}
+	position: sticky;
+	top: 0;
+	z-index: 999;
+}
+
+.c-panel__content {
+	overflow-y: auto;
+	overscroll-behavior-y: contain;
+	min-width: 0;
+	min-height: 0;
+	padding: clamp(1rem, 2vw, 2rem);
+	background: linear-gradient(145deg, rgb(var(--main-bg-color)), rgb(var(--main-bg-color-01)));
+	scrollbar-color: rgb(var(--nav-bg-color-03)) transparent;
+}
+
+@media (max-width: 760px) {
+
+	.c-panel {
+		grid-template-columns: 4.5rem minmax(0, 1fr);
+		grid-template-rows: auto minmax(0, 1fr);
+	}
+
+	.c-panel__content {
+		padding: 1rem;
+	}
+}
+
+/* The content pane, rather than the document, owns vertical scrolling. */
+.c-panel__header,
+.c-panel__sidebar {
+	min-width: 0;
+	min-height: 0;
+}

@@ -1,0 +1,34 @@
+:root {
+	--button-accent: #19c995;
+	--button-accent-fg: #071a19;
+	--button-accent-hover: #39dfb0;
+	--button-border-color: #344157;
+	--button-muted: transparent;
+	--button-muted-hover: rgba(0, 0, 0, 0.2);
+}
+
+.c-button--primary {
+	border: 1px solid var(--button-border-color);
+	border-radius: 0.65rem;
+	padding: 0.75rem 1rem;
+	font-weight: 700 !important;
+	white-space: nowrap;
+	color: var(--button-accent-fg);
+	background: var(--button-accent);
+	&:where(:hover) {
+		background: var(--button-accent-hover);
+	}
+}
+
+.c-button--secondary {
+	border: 1px solid var(--button-border-color);
+	border-radius: 0.65rem;
+	padding: 0.75rem 1rem;
+	font-weight: 700 !important;
+	white-space: nowrap;
+	color: var(--button-text);
+	background: var(--button-muted);
+	&:where(:hover) {
+		background: var(--button-muted-hover);
+	}
+}

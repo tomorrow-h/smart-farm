@@ -1,0 +1,12 @@
+name: agripulse-fe
+services:
+  frontend:
+    build: .
+    restart: unless-stopped
+    ports:
+      - '${WEB_PORT:-3000}:80'
+    environment:
+      BACKEND_URL: ${BACKEND_URL}
+      NGINX_ENVSUBST_FILTER: '^BACKEND_URL$$'
+    extra_hosts:
+      - 'host.docker.internal:host-gateway'

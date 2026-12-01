@@ -1,0 +1,62 @@
+:root {
+	--container-border: #344157;
+	--container-text: #dae2fd;
+	--container-accent: #19c995;
+}
+
+.c-container {
+	display: flex;
+	align-items: center;
+	gap: 0.65rem;
+}
+
+.c-container--filter {
+	display: flex;
+	gap: 0.6rem;
+	& :where(input, select) {
+		min-height: 2.65rem;
+		width: min(17rem, 100%);
+		max-width: 100%;
+		padding: 0.55rem 0.7rem;
+		border: 1px solid var(--container-border);
+		border-radius: 0.55rem;
+		outline: none;
+		color: var(--container-text);
+		background: #10192a;
+	}
+	& :where(input:focus, select:focus) {
+		border-color: var(--container-accent);
+	}
+}
+
+.c-container--list {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 0.65rem;
+}
+
+.c-container--form-actions {
+	display: flex;
+	justify-content: flex-end;
+	gap: 0.65rem;
+	margin-top: 0.5rem;
+}
+
+@media (max-width: 1100px) {
+	.c-container--filter {
+		width: 100%;
+	}
+}
+
+@media (max-width: 650px) {
+	.c-container {
+		gap: clamp(0, 0.5rem, 0.65rem);
+	}
+
+	.c-container--filter {
+		& :where(label, input) {
+			width: 100%;
+		}
+	}
+}

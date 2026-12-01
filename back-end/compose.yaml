@@ -1,0 +1,25 @@
+name: agripulse-be
+services:
+  backend:
+    build: .
+    restart: unless-stopped
+    env_file:
+      - ./envs/.env
+    ports:
+      - '${BACKEND_PORT:-8080}:8080'
+    environment:
+      DB_HOST: ${DB_HOST:?Set Supabase DB_HOST in envs/.env}
+      DB_PORT: ${DB_PORT:?Set Supabase DB_PORT in envs/.env}
+      DB_NAME: ${DB_NAME:?Set Supabase DB_NAME in envs/.env}
+      DB_USERNAME: ${DB_USERNAME:?Set Supabase DB_USERNAME in envs/.env}
+      DB_PASSWORD: ${DB_PASSWORD:?Run docker compose --env-file envs/.env and set DB_PASSWORD}
+      JWT_SECRET: ${JWT_SECRET:?Run docker compose --env-file envs/.env and set JWT_SECRET}
+      JWT_EXPIRATION: ${JWT_EXPIRATION:-3600000}
+      JWT_REFRESH_TOKEN_EXPIRATION_DAYS: ${JWT_REFRESH_TOKEN_EXPIRATION_DAYS:-7}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?Run docker compose --env-file envs/.env and set ADMIN_PASSWORD}
+      ALLOWED_ORIGINS: ${ALLOWED_ORIGINS:-http://localhost:3000}
+      ADAFRUIT_ENABLED: ${ADAFRUIT_ENABLED:-false}
+      ADAFRUIT_USERNAME: ${ADAFRUIT_USERNAME:-}
+      ADAFRUIT_KEY: ${ADAFRUIT_KEY:-}
+      TZ: Asia/Ho_Chi_Minh
+      SPRING_JPA_SHOW_SQL: 'false'

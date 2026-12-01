@@ -1,0 +1,59 @@
+﻿.account-management {
+ --account-panel:var(--ui-panel-bg); --account-panel-raised:var(--ui-panel-raised); --account-border:var(--ui-panel-border);
+ --account-text:var(--ui-text); --account-muted:var(--ui-muted); --account-accent:var(--ui-accent);
+ min-width:0; width:100%; color:var(--account-text); font-size:.875rem;
+}
+.account-management h2, .account-management p { margin-top:0; }
+.account-management > .c-heading { align-items:center; }
+.account-management__summary { grid-template-columns:repeat(4,minmax(0,1fr)); }
+.account-management .c-summary__card { position:relative; overflow:hidden; padding:1.35rem; border:1px solid var(--account-border); background:linear-gradient(135deg,#20372e,var(--account-panel) 80%); }
+.account-management .c-summary__card > span { font-size:.78rem; color:var(--account-muted); }
+.account-management .c-summary__card strong { color:var(--account-text); font-size:2rem; font-weight:600; letter-spacing:-.05em; }
+.account-management .c-summary__card small { color:var(--account-muted); font-size:.7rem; }
+.account-management .c-summary__card:nth-child(2) strong { color:var(--account-accent); }
+.account-management .c-summary__card:nth-child(3) strong { color:#f3b9aa; }
+.account-management .c-summary__card::after { content:""; position:absolute; right:-1.5rem; top:-2.5rem; height:6rem; width:6rem; border:1px solid #72dfb014; border-radius:50%; }
+.account-management__table-panel { min-width:0; border:1px solid var(--account-border); border-radius:1rem; background:var(--account-panel); }
+.account-management__table-panel > .c-heading { display:flex; align-items:center; flex-wrap:wrap; gap:1rem; margin:0; padding:1.5rem; }
+.account-management__table-panel h2 { margin:0; font-size:1rem; letter-spacing:-.02em; }
+.account-management__table-panel .c-heading p { margin:.4rem 0 0; font-size:.73rem; }
+.account-management .c-container--filter { display:flex; flex-wrap:wrap; width:auto; gap:.5rem; }
+.account-management .c-container--filter label { min-width:0; }
+.account-management .c-container--filter input, .account-management .c-container--filter select { background:#0e1b1e; width:100%; min-height:2.5rem; font-size:.75rem; border-color:var(--account-border); }
+.account-management .c-container--filter input { width:14rem; }
+.account-management__reset { border:1px solid var(--account-border); border-radius:.5rem; background:transparent; color:var(--account-muted); padding:.5rem .7rem; font-size:.73rem; }
+.account-management__reset:disabled { opacity:.4; cursor:not-allowed; }
+.account-management__table-container { width:100%; max-width:100%; overflow-x:auto; scrollbar-width:thin; scrollbar-color:#3b5750 transparent; }
+.account-management__table { display:table; width:100%; min-width:48rem; border-collapse:collapse; text-align:left; }
+.account-management__table thead { display:table-header-group; }
+.account-management__table tbody { display:table-row-group; }
+.account-management__table tr { display:table-row; }
+.account-management__table :is(th,td) { display:table-cell; padding:1rem 1.5rem; text-align:left; vertical-align:middle; border:0; border-bottom:1px solid var(--account-border); font-size:.8rem; overflow-wrap:anywhere; }
+.account-management__table th { padding-block:.8rem; background:#1b2b2c; color:var(--account-muted); font-size:.7rem; font-weight:500; white-space:nowrap; }
+.account-management__table th:first-child { width:34%; }
+.account-management__table tbody tr:hover { background:#72dfb005; }
+.account-management__table tbody tr:last-child td { border-bottom:0; }
+.account-management__identity { display:flex; align-items:center; gap:.8rem; min-width:0; }
+.account-management__identity > span:last-child { display:flex; flex-direction:column; gap:.25rem; min-width:0; }
+.account-management__identity strong { font-size:.81rem; font-weight:600; }
+.account-management__identity small { font-size:.71rem; color:var(--account-muted); }
+.account-management__avatar { display:grid; place-items:center; flex:0 0 2.5rem; width:2.5rem; height:2.5rem; border-radius:.85rem; color:#b6ebcf; background:#29493b; font-size:.9rem; font-weight:600; }
+.account-management__table tr:nth-child(3n+2) .account-management__avatar { background:#2c3f4a; color:#b3d9e4; }
+.account-management__table tr:nth-child(3n) .account-management__avatar { background:#443d31; color:#e9d5b4; }
+.account-management__role { display:inline-block; padding:.3rem .6rem; border:1px solid #3c504a; border-radius:.4rem; color:#c1d6cb; font-size:.7rem; white-space:nowrap; }
+.account-management__status { display:inline-flex; align-items:center; gap:.4rem; padding:.3rem .6rem; border-radius:2rem; font-size:.7rem; white-space:nowrap; }
+.account-management__status > span { width:.35rem; height:.35rem; border-radius:50%; background:currentColor; }
+.account-management__status.is-active { color:#90dfb8; background:#72dfb010; }
+.account-management__status.is-locked { color:#f0b6ae; background:#f0b6ae10; }
+.account-management__row-actions { display:flex; gap:.4rem; align-items:center; }
+.account-management__row-actions button { padding:.4rem .6rem; border:1px solid #354d43; border-radius:.45rem; background:transparent; color:#c2ddd0; font-size:.72rem; white-space:nowrap; }
+.account-management__row-actions button:hover:not(:disabled) { background:#ffffff08; border-color:#72dfb0; }
+.account-management__row-actions button.is-danger { color:#f0b6ae; border-color:#60403d; }
+.account-management__row-actions button.is-enable { color:var(--account-accent); }
+.account-management__row-actions button:disabled { opacity:.35; cursor:not-allowed; }
+.account-management__table .account-management__empty { text-align:center; padding:3.5rem 1rem; color:var(--account-muted); }
+.account-management__sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; border:0; }
+.account-management__field-hint { display:block; color:var(--ui-muted); font-size:.75rem; line-height:1.5; }
+@media(max-width:1200px) { .account-management__summary { grid-template-columns:repeat(2,minmax(0,1fr)); } .account-management__table-panel > .c-heading { align-items:flex-start; flex-direction:column; } .account-management .c-container--filter { width:100%; } }
+@media(max-width:650px) { .account-management__table-panel > .c-heading { padding:1rem; } .account-management .c-container--filter label { flex:1 1 8rem; } .account-management .c-container--filter label:first-child { flex-basis:100%; } .account-management .c-container--filter input { width:100%; } .account-management .c-summary__card { padding:1rem; } .account-management .c-summary__card small { line-height:1.5; } .account-management > .c-heading { align-items:flex-start; } }
+@media(max-width:380px) { .account-management__summary { grid-template-columns:1fr; } }

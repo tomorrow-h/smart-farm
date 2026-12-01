@@ -1,0 +1,14 @@
+#!/bin/sh
+# Nginx's async DNS resolver does not read extra_hosts from /etc/hosts.
+# Resolve the local Docker host mapping once before the template is rendered.
+case "${BACKEND_URL:-}" in
+    http://host.docker.internal|http://host.docker.internal:*|https://host.docker.internal|https://host.docker.internal:*)
+        backend_host_ip=$(awk '{for (i = 2; i <= NF; i++) if ($i == "host.docker.internal") {print $1; exit}}' /etc/hosts)
+        if [ -n "$backend_host_ip" ]; then
+            case "$backend_host_ip" in *:*) backend_host_ip="[$backend_host_ip]" ;; esac
+            BACKEND_URL=$(printf '%s' "$BACKEND_URL" | sed "s/host\.docker\.internal/$backend_host_ip/")
+            export BACKEND_URL
+        fi
+        unset backend_host_ip
+        ;;
+esac

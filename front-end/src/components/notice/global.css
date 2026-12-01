@@ -1,0 +1,44 @@
+.notice-tab {
+	position: fixed;
+	top: max(6rem, 10vh);
+	right: 4%;
+	z-index: 3000;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-end;
+	gap: 0.75rem;
+	pointer-events: none;
+}
+
+.notice-tab > * {
+	box-sizing: border-box;
+	width: fit-content;
+	max-width: min(25rem, 88vw);
+	padding: 0.7rem 1rem;
+	border-radius: 0.5rem;
+	color: var(--ui-text);
+	border: 1px solid transparent;
+	line-height: 1.4;
+	overflow-wrap: anywhere;
+}
+
+.notice--error {
+	background-color: rgba(239, 93, 108, 0.18);
+	border-color: rgba(239, 93, 108, 0.4);
+}
+
+.notice--status {
+	background-color: rgba(var(--ui-accent-rgb), 0.18);
+	border-color: rgba(var(--ui-accent-rgb), 0.4);
+}
+
+@media (max-width: 48rem) {
+	.notice-tab {
+		left: 1rem;
+		right: 1rem;
+		align-items: center;
+	}
+	.notice-tab > * {
+		max-width: min(25rem, 100%);
+	}
+}

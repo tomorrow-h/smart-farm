@@ -1,0 +1,25 @@
+.l-name-tag {
+	display: flex;
+	flex-direction: column;
+	gap: 0.3em;
+	min-width: 0;
+	& :where(span) {
+		overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+	}
+}
+
+.l-area {
+	display: flex;
+	flex-direction: row;
+	justify-content: flex-start;
+	align-items: center;
+	gap: 0.5em;
+}
+
+.l-area--col {
+	display: flex;
+	flex-direction: column;
+	justify-content: flex-start;
+	align-items: center;
+	gap: 0.5em;
+}
